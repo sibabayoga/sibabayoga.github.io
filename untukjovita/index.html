@@ -79,7 +79,7 @@ footer b{font:700 30px Caveat,cursive;color:var(--acc);display:block}
 .tw{animation:tw 2.4s ease-in-out infinite alternate}
 @keyframes tw{to{opacity:.25}}
 
-.tabs{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:2px solid var(--line)}
+.tabs{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--line)}
 .tabs .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);scrollbar-width:none}
 .tabs a{flex:none;text-decoration:none;color:var(--ink);font-weight:800;font-size:16px;padding:10px 18px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;gap:8px;border:2px solid transparent}
 .tabs a[aria-selected=true]{background:var(--acc);color:#fff}
@@ -100,13 +100,6 @@ footer b{font:700 30px Caveat,cursive;color:var(--acc);display:block}
 .coupon{margin-top:14px;border:2px dashed var(--acc);border-radius:14px;padding:14px 16px;background:color-mix(in srgb,var(--acc) 8%,var(--card));min-height:84px}
 .coupon b{display:block;font-size:13px;color:var(--acc);font-weight:800}
 .coupon span{font:700 24px/1.2 Caveat,cursive}
-.lampbox{position:relative;min-height:300px;border-radius:16px;background:#2a1622;transition:background .4s;overflow:hidden;touch-action:none}
-.lampbox.on{background:radial-gradient(circle at 50% 30%,#ffe9a8 0,#f9c9d3 45%,#2a1622 100%)}
-.lampbox svg.lamp{position:absolute;left:50%;top:0;width:180px;margin-left:-90px}
-.cord{position:absolute;left:calc(50% + 40px);top:118px;width:3px;height:70px;background:#c9a27c;transform-origin:top}
-.lampbox .knob{left:calc(50% + 41.5px);top:180px;width:34px;height:34px;margin-left:-17px;background:#f7c948;border-width:3px;box-shadow:none}
-.lampmsg{position:absolute;left:16px;right:16px;bottom:16px;text-align:center;font:700 25px/1.25 Caveat,cursive;color:#fbe6ec;transition:color .4s}
-.lampbox.on .lampmsg{color:#3b1622}
 .arena{position:relative;height:300px;border-radius:16px;background:linear-gradient(#3b1d3a,#7b3a55);overflow:hidden;touch-action:manipulation;user-select:none}
 .arena .h{position:absolute;font-size:34px;line-height:1;cursor:pointer;padding:6px;background:none;border:0;min-height:0;color:#ff8fa3}
 .arena .h.gold{color:#f7c948}
@@ -133,7 +126,7 @@ footer b{font:700 30px Caveat,cursive;color:var(--acc);display:block}
 .panel{animation:slidein .5s cubic-bezier(.2,.8,.2,1)}
 @keyframes slidein{from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:none}}
 button,.b2{transition:transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .2s,background .2s}
-button:hover{transform:translateY(-2px)}
+@media(hover:hover){button:hover{transform:translateY(-2px)}}
 button:active{transform:scale(.94)}
 .cup svg,.todo input{transition:transform .3s cubic-bezier(.3,1.8,.5,1)}
 .cup.pop svg,.todo input:checked{animation:pop .4s cubic-bezier(.3,1.8,.5,1)}
@@ -178,7 +171,7 @@ button:active{transform:scale(.94)}
 html{background:var(--bg)}
 body{background:transparent}
 .blobs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.blobs i{position:absolute;width:70vmax;height:70vmax;border-radius:50%;opacity:.55;animation:drift 26s ease-in-out infinite alternate}
+.blobs i{position:absolute;width:70vmax;height:70vmax;border-radius:50%;opacity:.55}
 .blobs i:nth-child(1){left:-25vmax;top:-25vmax;background:radial-gradient(circle,light-dark(#ffc2cf,#5a2238) 0,transparent 62%)}
 .blobs i:nth-child(2){right:-30vmax;top:20vh;background:radial-gradient(circle,light-dark(#ffe3b3,#4a2a1c) 0,transparent 60%);animation-duration:32s;animation-delay:-8s}
 .blobs i:nth-child(3){left:10vw;bottom:-40vmax;background:radial-gradient(circle,light-dark(#cdeee2,#1e3a33) 0,transparent 60%);animation-duration:38s;animation-delay:-15s}
@@ -195,8 +188,9 @@ body{background:transparent}
 .words .nm:nth-child(3){animation-delay:.42s,1.6s}.words .nm:nth-child(4){animation-delay:.54s,1.7s}
 @keyframes shine{0%,60%{background-position:100% 0}100%{background-position:-50% 0}}
 .pic{perspective:900px}
-.pic svg{transform-style:preserve-3d;transition:transform .15s linear;filter:drop-shadow(0 30px 30px rgba(110,20,60,.25))}
-.lyr{will-change:transform}
+.pic svg{transform-style:preserve-3d}
+.lyr{}
+.hero.off *{animation-play-state:paused!important}
 .bob{animation:bob 4.5s ease-in-out infinite;transform-box:view-box;transform-origin:270px 410px}
 @keyframes bob{50%{transform:translateY(-6px) rotate(-.6deg)}}
 .beat{animation:beat 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
@@ -246,28 +240,18 @@ body{background:transparent}
 @keyframes unfold{0%{opacity:0;transform:perspective(1200px) rotateX(-70deg) scaleY(.4)}60%{opacity:1}100%{transform:none}}
 .paper.unfold p{animation:rise2 .7s cubic-bezier(.2,.9,.2,1) both}
 .paper.unfold p:nth-of-type(1){animation-delay:.45s}.paper.unfold p:nth-of-type(2){animation-delay:.6s}.paper.unfold p:nth-of-type(3){animation-delay:.75s}.paper.unfold p:nth-of-type(4){animation-delay:.9s}.paper.unfold p:nth-of-type(5){animation-delay:1.1s}
-.jar.shake svg{animation:jshake .6s cubic-bezier(.3,1.5,.5,1)}
+.jar svg{transform-origin:50% 92%}
 @keyframes jshake{20%{transform:rotate(-10deg)}40%{transform:rotate(9deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(3deg)}}
 .flipin{animation:flipin .6s cubic-bezier(.2,1.2,.3,1) both}
 @keyframes flipin{from{opacity:0;transform:perspective(600px) rotateX(-80deg)}}
-#gstage.shake svg{animation:gshake .5s}
 @keyframes gshake{20%,60%{transform:translateX(-4px) rotate(-1.5deg)}40%,80%{transform:translateX(4px) rotate(1.5deg)}}
-#dropg.go{animation:drop .9s cubic-bezier(.3,1.6,.5,1)}
 @keyframes drop{0%{transform:translateY(-34px)}55%{transform:translateY(6px)}75%{transform:translateY(-4px)}100%{transform:none}}
-svg.lamp{transform-origin:50% 0}
-svg.lamp.swing{animation:swing 1.8s cubic-bezier(.3,.1,.3,1)}
 @keyframes swing{15%{transform:rotate(9deg)}35%{transform:rotate(-7deg)}55%{transform:rotate(4deg)}75%{transform:rotate(-2deg)}}
-.lampbox::after{content:"";position:absolute;left:50%;top:110px;width:260px;height:260px;margin-left:-130px;background:radial-gradient(ellipse at top,rgba(255,240,190,.75),transparent 65%);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);opacity:0;transition:opacity .5s;pointer-events:none}
-.lampbox.on::after{opacity:1}
-.lampmsg{z-index:2;pointer-events:none}
-.lampbox .knob{z-index:3}
-.cord{z-index:3}
-.lampbox.on .lampmsg{animation:flipin .6s both}
 .cup .w{transform-box:fill-box;transform-origin:bottom}
 .cup.pop .w{animation:fillup .7s cubic-bezier(.2,.9,.2,1)}
 @keyframes fillup{from{transform:scaleY(0)}}
-.todo span{background:linear-gradient(currentColor,currentColor) 0 55%/0 2px no-repeat;transition:background-size .45s cubic-bezier(.2,.9,.2,1),color .3s}
-.todo input:checked+span{text-decoration:none;background-size:100% 2px}
+.todo span{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:transparent;transition:text-decoration-color .35s ease,color .35s ease}
+.todo input:checked+span{text-decoration-color:var(--acc);color:var(--soft)}
 .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
 @keyframes rip{to{transform:scale(4);opacity:0}}
 .b1{position:relative;overflow:hidden}
@@ -280,6 +264,18 @@ svg.lamp.swing{animation:swing 1.8s cubic-bezier(.3,.1,.3,1)}
 .phone{animation:phonein 1.1s cubic-bezier(.2,1.1,.3,1) both}
 @keyframes phonein{from{opacity:0;transform:perspective(1000px) rotateY(-35deg) rotateX(10deg) translateY(40px) scale(.9)}}
 @media(prefers-reduced-motion:reduce){.blobs i,.in,.pic.in,.words span,.bob,.beat,.sway,.tag,.glow,.merc,.shoot,.env,.envhint,.panel.enter .box,.panel.enter .doc,.panel.enter .map,.paper.unfold,.paper.unfold p,.win,.qslide,.phone{animation:none!important}.shoot{display:none}.words .nm{color:var(--ink);background:none}}
+
+.lampbox{position:relative;border-radius:16px;background:#2a1622;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:0 16px 22px;min-height:300px;isolation:isolate}
+.lampbox::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(140% 110% at 50% 22%,#fff3cf 0,#ffdcc4 32%,#f7bccb 62%,#ee9db1 100%);opacity:0;transition:opacity .7s ease}
+.lampbox.on::before{opacity:1}
+.lampbtn{background:none;border:0;padding:0;min-height:0;width:180px;height:160px;position:relative;cursor:pointer;box-shadow:none;border-radius:20px;-webkit-tap-highlight-color:transparent}
+.lampbtn:hover{transform:none}
+.lampbtn:active{transform:none}
+.lampbtn svg{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 0}
+.halo{position:absolute;left:50%;top:118px;width:220px;height:220px;margin:-110px 0 0 -110px;border-radius:50%;background:radial-gradient(circle,rgba(255,246,210,.95) 0,rgba(255,226,170,.55) 25%,rgba(255,210,170,0) 65%);opacity:0;transform:scale(.4);transition:opacity .6s ease,transform .8s cubic-bezier(.2,1.2,.3,1)}
+.lampbox.on .halo{opacity:1;transform:scale(1)}
+.lampmsg{position:relative;margin:auto 0 0;text-align:center;font:700 25px/1.25 Caveat,cursive;color:#fbe6ec;max-width:30ch;min-height:2.5em;transition:color .6s}
+.lampbox.on .lampmsg{color:#3b1622}
 @media(max-width:900px){.kit{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.kit .box:last-child{grid-column:1/-1}}
 @media(max-width:700px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.pic{order:-1;max-width:440px;width:100%;margin:0 auto}.kit{grid-template-columns:minmax(0,1fr)}.kit .box:last-child{grid-column:auto}}
 @media(prefers-reduced-motion:reduce){.panel,.float,.steam path,.tw{animation:none!important}.float{display:none}.burst{animation-duration:.01s}}
@@ -466,19 +462,21 @@ svg.lamp.swing{animation:swing 1.8s cubic-bezier(.3,.1,.3,1)}
       </div>
 
       <div class="box">
-        <h3>Tarik tali lampu</h3>
-        <p class="hint">Tarik talinya ke bawah buat nyalain lampu dan buka pesan malam.</p>
+        <h3>Lampu tidur</h3>
+        <p class="hint">Ketuk lampunya buat nyalain dan buka pesan malam dari aku.</p>
         <div class="lampbox" id="lampbox">
-          <svg class="lamp" viewBox="0 0 180 130">
-            <rect x="88" y="0" width="4" height="40" fill="#c9a27c"/>
-            <path d="M40 110 Q50 40 90 40 Q130 40 140 110Z" fill="#f3c6d0"/>
-            <path d="M110 46 Q132 56 140 110 H118 Q116 70 110 46Z" fill="#000" opacity=".1"/>
-            <rect x="34" y="104" width="112" height="12" rx="6" fill="#e0475c"/>
-            <circle id="bulb" cx="90" cy="120" r="12" fill="#6b5560"/>
-          </svg>
-          <div class="cord" id="cord"></div>
-          <button class="knob" id="pullcord" type="button" aria-label="Tarik tali lampu"></button>
-          <p class="lampmsg" id="lampmsg">Gelap ya... coba tarik talinya.</p>
+          <button class="lampbtn" id="lampbtn" type="button" aria-pressed="false" aria-label="Nyalakan lampu">
+            <span class="halo" aria-hidden="true"></span>
+            <svg class="lamp" viewBox="0 0 180 150" aria-hidden="true">
+              <rect x="88" y="0" width="4" height="40" fill="#c9a27c"/>
+              <path d="M40 110 Q50 40 90 40 Q130 40 140 110Z" fill="#f3c6d0"/>
+              <path d="M110 46 Q132 56 140 110 H118 Q116 70 110 46Z" fill="#000" opacity=".1"/>
+              <path d="M56 100 Q62 60 86 52" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".55"/>
+              <rect x="34" y="104" width="112" height="12" rx="6" fill="#e0475c"/>
+              <circle id="bulb" cx="90" cy="122" r="13" fill="#6b5560"/>
+            </svg>
+          </button>
+          <p class="lampmsg" id="lampmsg" aria-live="polite">Gelap ya... ketuk lampunya.</p>
         </div>
       </div>
 
@@ -568,6 +566,9 @@ const shapes=['♥','✦','❀','♡'];
 const cols=['#e0475c','#ff8fa3','#f7c948','#ffffff','#9fd6c2'];
 $("float").innerHTML=Array.from({length:18},(_,i)=>`<span style="left:${(rnd()*100).toFixed(1)}%;font-size:${(14+rnd()*18).toFixed(0)}px;color:${cols[i%5]};animation-duration:${(12+rnd()*14).toFixed(1)}s;animation-delay:-${(rnd()*20).toFixed(1)}s">${shapes[i%4]}</span>`).join('');
 
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const swap=(el,txt)=>{if(RM){el.textContent=txt;return}const a=el.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-6px)'}],{duration:160,easing:'ease-in',fill:'forwards'});a.onfinish=()=>{el.textContent=txt;a.cancel();el.animate([{opacity:0,transform:'translateY(10px) scale(.98)'},{opacity:1,transform:'none'}],{duration:380,easing:'cubic-bezier(.2,.9,.2,1)'})}};
+const wobble=(el,deg=8,dur=650)=>{if(RM)return;el.animate([{transform:'rotate(0)'},{transform:`rotate(${-deg}deg)`},{transform:`rotate(${deg*.8}deg)`},{transform:`rotate(${-deg*.5}deg)`},{transform:`rotate(${deg*.25}deg)`},{transform:'rotate(0)'}],{duration:dur,easing:'ease-out'})};
 const burst=(el,n)=>{const r=el.getBoundingClientRect();for(let i=0;i<n;i++){const s=document.createElement('span');s.className='burst';s.textContent=shapes[i%4];s.style.color=cols[i%5];s.style.left=(r.left+r.width/2)+'px';s.style.top=(r.top+r.height/2)+'px';const a=Math.random()*Math.PI*2,d=60+Math.random()*90;s.style.setProperty('--x',Math.cos(a)*d+'px');s.style.setProperty('--y',(Math.sin(a)*d-40)+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),1200)}};
 
 let hugs=store.get('jd_hugs',0);
@@ -579,7 +580,7 @@ $("hug").addEventListener('click',e=>{hugs++;store.set('jd_hugs',hugs);showHug()
 
 const notes=["Kamu tetep cantik walaupun lagi pake selimut tebel dan rambut acak-acakan.","Minum air putih dulu yuk, satu gelas aja. Udah? Pinter.","Aku bangga sama kamu, yang tetep semangat jualan tiap hari. Sekarang gantian istirahat ya.","Kalau nanti kamu bosen, telpon aku. Aku siap dengerin kamu ngeluh sepanjang apa pun.","Demam ini cuma tamu, bentar lagi juga pulang.","Habis sembuh, kita makan yang enak ya. Kamu yang pilih tempatnya.","Tidur yang nyenyak, aku jagain dari jauh.","Aku sayang kamu, hari ini, besok, dan seterusnya.","Jangan lupa minum obatnya. Iya, yang pahit itu juga.","Kamu nggak ngerepotin kok. Ngurusin kamu itu bagian favoritku.","Satu pelukan virtual buat kamu. Yang aslinya nyusul pas kamu sehat.","Sembuh pelan-pelan juga nggak apa-apa. Aku tetep di sini."];
 let last=-1;
-$("jar").addEventListener('click',e=>{let i;do{i=Math.floor(Math.random()*notes.length)}while(i===last&&notes.length>1);last=i;const j=e.currentTarget;j.classList.remove('shake');void j.offsetWidth;j.classList.add('shake');setTimeout(()=>{const n=$("note");n.textContent=notes[i];n.classList.remove('flipin');void n.offsetWidth;n.classList.add('flipin');burst(j,6)},300)});
+$("jar").addEventListener('click',e=>{let i;do{i=Math.floor(Math.random()*notes.length)}while(i===last&&notes.length>1);last=i;const jb=e.currentTarget,j=jb.querySelector('svg');wobble(j,9,600);swap($('note'),notes[i]);setTimeout(()=>burst(jb,6),200)});
 
 const N=8;
 const cupSvg=f=>`<svg viewBox="0 0 40 46">${f?'<path class="w" d="M7.5 12 H32.5 L30 41 Q29.6 42.5 27.8 42.5 H12.2 Q10.4 42.5 10 41Z" fill="#9fd6f0"/><path class="w" d="M9 16 H31" stroke="#fff" stroke-width="2" opacity=".8"/>':''}<path d="M5 6 H35 L31 42 Q30.5 44 28 44 H12 Q9.5 44 9 42Z" fill="none" stroke="var(--soft)" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
@@ -612,12 +613,14 @@ const capCols=['#e0475c','#f7c948','#9fd6c2','#ff8fa3','#b7d9e6'];
 $('caps').innerHTML=Array.from({length:11},(_,i)=>{const a=rnd()*Math.PI*2,r=rnd()*42;const x=100+Math.cos(a)*r,y=88+Math.sin(a)*r*.7;return `<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)})"><circle r="13" fill="${capCols[i%5]}"/><path d="M-13 0 A13 13 0 0 0 13 0Z" fill="#fff" opacity=".7"/></g>`}).join('');
 const coupons=["Kupon 1x video call sampai kamu ketiduran","Kupon dibeliin martabak pas ketemu","Kupon peluk 10 menit tanpa dilepas","Kupon jalan-jalan, kamu yang tentuin tempatnya","Kupon 1x aku nurut semua mau kamu seharian","Kupon dinyanyiin lewat telpon (suara pas-pasan)","Kupon dibeliin bubur ayam, aku pesenin online","Kupon cerita panjang tanpa aku potong","Kupon foto bareng 20 kali pas ketemu","Kupon nonton film bareng online malam ini"];
 let cIdx=-1;
-makePull($('lever'),150,90,()=>{const gs=$('gstage');gs.classList.remove('shake');void gs.offsetWidth;gs.classList.add('shake');const dg=$('dropg');dg.classList.remove('go');void dg.offsetWidth;dg.classList.add('go');$('dropshine').setAttribute('opacity','.8');let i;do{i=Math.floor(Math.random()*coupons.length)}while(i===cIdx);cIdx=i;const d=$('dropcap');d.setAttribute('fill',capCols[i%5]);d.setAttribute('r','0');let r=0;const g=()=>{r+=1.5;d.setAttribute('r',Math.min(r,13));if(r<13)requestAnimationFrame(g)};g();const cp=$('coupon');cp.innerHTML=`<b>Kupon kamu</b><span>${coupons[i]}</span>`;cp.classList.remove('flipin');void cp.offsetWidth;cp.classList.add('flipin');setTimeout(()=>burst(cp,10),300)});
+makePull($('lever'),150,90,()=>{if(!RM)$('gstage').animate([{transform:'none'},{transform:'translateX(-5px) rotate(-1deg)'},{transform:'translateX(5px) rotate(1deg)'},{transform:'translateX(-3px)'},{transform:'none'}],{duration:420,easing:'ease-in-out'});$('dropshine').setAttribute('opacity','.8');let i;do{i=Math.floor(Math.random()*coupons.length)}while(i===cIdx);cIdx=i;const d=$('dropcap');d.setAttribute('fill',capCols[i%5]);d.setAttribute('r','0');let t0=null;const g=t=>{t0??=t;const p=Math.min((t-t0)/450,1),e=1-Math.pow(1-p,3);d.setAttribute('r',(13*e).toFixed(2));d.setAttribute('cy',(140+26*e).toFixed(2));if(p<1)requestAnimationFrame(g)};requestAnimationFrame(g);const cp=$('coupon');cp.querySelector('b').textContent='Kupon kamu';swap(cp.querySelector('span'),coupons[i]);if(!RM)cp.animate([{transform:'scale(1)'},{transform:'scale(1.03)'},{transform:'scale(1)'}],{duration:450,delay:150,easing:'ease-out'});setTimeout(()=>burst(cp,10),350)});
 
-$('pullcord')._cord=$('cord');
+
 const night=["Sekarang tidur ya. Aku jagain dari jauh, lewat doa.","Lampunya nyala, berarti kamu harus senyum dulu sebelum tidur.","Walaupun beda kota, kita liat bulan yang sama malam ini.","Semoga besok pagi badannya udah enteng, sayang.","Kalau kebangun tengah malam, chat aku aja, nggak apa-apa.","Mimpiin aku ya. Eh, mimpiin sembuh dulu deh."];
 let lampOn=false,nIdx=0;
-makePull($('pullcord'),90,45,()=>{const lp=document.querySelector('svg.lamp');lp.classList.remove('swing');void lp.offsetWidth;lp.classList.add('swing');lampOn=!lampOn;$('lampbox').classList.toggle('on',lampOn);$('bulb').setAttribute('fill',lampOn?'#fff4c2':'#6b5560');$('lampmsg').textContent=lampOn?night[nIdx++%night.length]:'Gelap lagi... tarik lagi buat pesan berikutnya.';if(lampOn)burst($('lampbox'),8)});
+$('lampbtn').addEventListener('click',()=>{const b=$('lampbtn'),lp=b.querySelector('svg');lampOn=!lampOn;b.setAttribute('aria-pressed',lampOn);b.setAttribute('aria-label',lampOn?'Matikan lampu':'Nyalakan lampu');$('lampbox').classList.toggle('on',lampOn);$('bulb').setAttribute('fill',lampOn?'#fff6cc':'#6b5560');
+ if(!RM)lp.animate([{transform:'rotate(0)'},{transform:'rotate(7deg)'},{transform:'rotate(-5deg)'},{transform:'rotate(3deg)'},{transform:'rotate(-1.5deg)'},{transform:'rotate(0)'}],{duration:1600,easing:'ease-out'});
+ const m=$('lampmsg');swap(m,lampOn?night[nIdx++%night.length]:'Gelap lagi... ketuk lampunya buat pesan berikutnya.');if(lampOn)setTimeout(()=>burst(b,8),250);try{navigator.vibrate&&navigator.vibrate(10)}catch(_){}});
 
 let game=null,best=store.get('jd_best',0);$('best').textContent='Rekor '+best;
 function stopGame(){if(!game)return;cancelAnimationFrame(game.raf);clearInterval(game.tick);$('arena').querySelectorAll('.h').forEach(h=>h.remove());game=null;$('over').style.display='grid'}
@@ -691,8 +694,8 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
  document.querySelectorAll('.box,.qcard').forEach(c=>{c.classList.add('tilt');c.addEventListener('pointermove',e=>{if(e.target.closest('.slot,.lampbox,.arena'))return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateX(${(-y*5).toFixed(2)}deg) rotateY(${(x*6).toFixed(2)}deg) translateY(-4px)`});c.addEventListener('pointerleave',()=>{c.style.transform=''})})}
 // hero parallax (pointer + device tilt), smoothed
 {const pic=$('pic'),svg=pic.querySelector('svg'),ls=[...pic.querySelectorAll('.lyr')];let tx=0,ty=0,cx=0,cy=0,run=false;
- const tick=()=>{cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;svg.style.transform=`rotateY(${(cx*8).toFixed(2)}deg) rotateX(${(-cy*6).toFixed(2)}deg)`;ls.forEach(l=>{const d=+l.dataset.d;l.style.transform=`translate(${(cx*d).toFixed(2)}px,${(cy*d*.6).toFixed(2)}px)`});if(Math.abs(tx-cx)>.001||Math.abs(ty-cy)>.001)requestAnimationFrame(tick);else run=false};
- const go=(x,y)=>{tx=Math.max(-1,Math.min(1,x));ty=Math.max(-1,Math.min(1,y));if(!run){run=true;requestAnimationFrame(tick)}};
+ const tick=()=>{cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;svg.style.transform=`rotateY(${(cx*8).toFixed(2)}deg) rotateX(${(-cy*6).toFixed(2)}deg)`;ls.forEach(l=>{const d=+l.dataset.d;l.style.transform=`translate(${(cx*d).toFixed(2)}px,${(cy*d*.6).toFixed(2)}px)`});if(Math.abs(tx-cx)>.004||Math.abs(ty-cy)>.004)requestAnimationFrame(tick);else run=false};let vis=true;new IntersectionObserver(es=>{vis=es[0].isIntersecting;document.querySelector('.hero').classList.toggle('off',!vis);$('float').style.display=vis?'':'none'}).observe(document.querySelector('.hero'));
+ const go=(x,y)=>{if(!vis)return;x=Math.max(-1,Math.min(1,x));y=Math.max(-1,Math.min(1,y));if(Math.abs(x-tx)<.03&&Math.abs(y-ty)<.03)return;tx=x;ty=y;if(!run){run=true;requestAnimationFrame(tick)}};
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
   document.querySelector('.hero').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;go(e.clientX/innerWidth*2-1,e.clientY/innerHeight*2-1)});
   document.querySelector('.hero').addEventListener('pointerleave',()=>go(0,0));
